@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172b41">
+  <title>ClockBridge · FIFO verification</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to simulation</a>
+  <header><div class="wrap mast"><a href="/">ClockBridge</a><span>Hardware verification</span></div></header>
+  <main id="main" class="wrap">
+    <div class="intro"><h1>Dual-clock FIFO verification</h1><p>Run the SystemVerilog design with different clock rates and buffer depths. Inspect where backpressure appears and verify that the read stream preserves write order.</p></div>
+    <form id="run-form" class="toolbar">
+      <label>Clock workload<select id="mode"><option value="write-heavy">Writer faster</option><option value="read-heavy">Reader faster</option><option value="alternating">Mixed traffic</option></select></label>
+      <label>Buffer depth<select id="depth"><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+      <label>Active time (ns)<input id="cycles" type="number" min="160" max="1400" value="480" required></label>
+      <label>Seed<input id="seed" type="number" min="1" max="2147483647" value="42" required></label>
+      <button id="run">Run simulation</button>
+    </form>
+    <p id="message" role="status">Running the first scenario…</p>
+    <div id="report" hidden>
+      <section aria-label="Simulation totals" class="metrics">
+        <article><h2>Read in order</h2><strong id="words"></strong><p>Scoreboard verified</p></article>
+        <article><h2>Writer stalls</h2><strong id="write-stalls"></strong><p>Push held by full flag</p></article>
+        <article><h2>Reader stalls</h2><strong id="read-stalls"></strong><p>Pop held by empty flag</p></article>
+        <article><h2>Peak fill</h2><strong id="peak"></strong><p>Words in the reference queue</p></article>
+      </section>
+      <section class="panel" aria-labelledby="plot-title">
+        <div class="panel-head"><div><h2 id="plot-title">Buffer occupancy</h2><p id="period"></p></div><button id="export" type="button" class="outline">Export trace</button></div>
+        <figure><canvas id="chart" aria-label="Buffer occupancy versus simulated time" role="img"></canvas><figcaption>Each filled interval is the number of enqueued words. Orange markers show write stalls. Hollow dots show read stalls.</figcaption></figure>
+      </section>
+      <section class="panel" aria-labelledby="events-title">
+        <div class="panel-head"><div><h2 id="events-title">Clock events</h2><p id="page" role="status"></p></div><div class="events-actions"><button class="outline" id="prev" type="button">Previous</button><button class="outline" id="next" type="button">Next</button></div></div>
+        <div class="table-scroll" role="region" aria-label="FIFO clock events" tabindex="0"><table><thead><tr><th scope="col">Time</th><th scope="col">Write</th><th scope="col">Read</th><th scope="col">Occupancy</th></tr></thead><tbody id="events"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
