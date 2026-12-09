@@ -22,3 +22,5 @@ Open [ClockBridge](http://127.0.0.1:8184/). Run the writer-faster workload to se
 - The web API accepts only bounded workload settings, compiles fixed repository sources, and returns scoreboard events. The app runs on localhost.
 
 Digital simulation checks data ordering, fullness and reset behavior for the tested scenarios. Target hardware still needs reset and timing constraints, CDC sign-off, and validation of the chosen dual-port memory implementation. [FIFO design reference](https://www-inst.eecs.berkeley.edu/~cs150/fa10/Collections/Papers/CummingsSNUG2002SJ_FIFO1_rev1_2.pdf)
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
